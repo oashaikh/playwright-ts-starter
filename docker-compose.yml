@@ -1,0 +1,12 @@
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - BASE_URL=${BASE_URL:-https://playwright.dev}
+    ipc: host
+    entrypoint: ["npx", "playwright", "test"]
